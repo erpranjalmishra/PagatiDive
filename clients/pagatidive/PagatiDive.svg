@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512" role="img" aria-labelledby="title">
+<title id="title">PagatiDive • diving falcon</title>
+<defs>
+ <linearGradient id="wing" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#21FFCF"/><stop offset=".55" stop-color="#12DFF4"/><stop offset=".82" stop-color="#00AEFF"/><stop offset="1" stop-color="#23F6ED"/></linearGradient>
+ <linearGradient id="tail" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#00D9FF"/><stop offset="1" stop-color="#1437FF"/></linearGradient>
+ <linearGradient id="head" x1="0" y1="0" x2=".9" y2=".9"><stop stop-color="#4BCBFF"/><stop offset=".53" stop-color="#6650FF"/><stop offset="1" stop-color="#A521FF"/></linearGradient>
+</defs>
+<rect width="256" height="256" rx="52" fill="#050938"/>
+<path fill="url(#wing)" d="M41 40 C104 70 138 82 152 99 C164 113 162 122 186 158 C165 135 134 134 105 123 C64 107 39 78 41 40Z"/>
+<path fill="url(#tail)" d="M25 116 C99 124 131 127 152 145 C130 148 113 160 106 178 C71 167 43 148 25 116Z"/>
+<path fill="url(#head)" d="M111 178 C138 135 190 138 194 178 L218 219 L149 183 C136 176 124 175 111 178Z"/>
+</svg>

@@ -1,0 +1,394 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="PagatiDive" Width="576" SizeToContent="Height" WindowStyle="None" ResizeMode="NoResize" Background="Transparent" AllowsTransparency="True" Topmost="True" FontFamily="Segoe UI" FontSize="13.5" Foreground="#F5F7FA" UseLayoutRounding="True">
+<Window.Resources>
+<Style TargetType="Button">
+  <Setter Property="Background" Value="#1E2230"/>
+  <Setter Property="Foreground" Value="#EDF1F7"/>
+  <Setter Property="Padding" Value="11,6"/>
+  <Setter Property="FontWeight" Value="SemiBold"/>
+  <Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border Name="Frame" CornerRadius="14" BorderThickness="1" BorderBrush="#1CFFFFFF" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="#5893C5FD"/><Setter TargetName="Frame" Property="Opacity" Value="0.96"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="#38BDF8"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Frame" Property="Opacity" Value="0.72"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Frame" Property="Opacity" Value="0.40"/></Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="RadioButton">
+  <Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Foreground" Value="#9CA5B8"/>
+  <Setter Property="FontSize" Value="12.5"/>
+  <Setter Property="FontWeight" Value="Medium"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+    <Border Background="Transparent" Name="Frame" CornerRadius="12" Padding="11,5" BorderThickness="1" BorderBrush="Transparent">
+      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="Background" Value="#14FFFFFF"/><Setter Property="Foreground" Value="#E2E8F0"/></Trigger>
+      <Trigger Property="IsChecked" Value="True"><Setter TargetName="Frame" Property="Background" Value="#2A38BDF8"/><Setter TargetName="Frame" Property="BorderBrush" Value="#5C38BDF8"/><Setter Property="Foreground" Value="#F0F9FF"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Frame" Property="Opacity" Value="0.40"/></Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="ComboBoxItem">
+  <Setter Property="Foreground" Value="#E8ECF4"/>
+  <Setter Property="Padding" Value="12,8"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+    <Border CornerRadius="9" Name="Row" Background="Transparent" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+    <ControlTemplate.Triggers>
+      <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#2A38BDF8"/><Setter Property="Foreground" Value="#BAE6FD"/></Trigger>
+      <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Row" Property="Background" Value="#1AFFFFFF"/></Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="ComboBox">
+  <Setter Property="Foreground" Value="#F1F5F9"/>
+  <Setter Property="MinHeight" Value="38"/>
+  <Setter Property="MaxDropDownHeight" Value="260"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+    <Grid Name="Root">
+      <ToggleButton Name="Toggle" Focusable="False" ClickMode="Press" Cursor="Hand" IsChecked="{Binding IsDropDownOpen,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
+        <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+          <Border Name="Container" Background="#191D28" BorderThickness="1" BorderBrush="#24FFFFFF" CornerRadius="12" Padding="13,0">
+            <Path HorizontalAlignment="Right" VerticalAlignment="Center" Data="M 1 1 L 5 5 L 9 1" Stroke="#94A3B8" StrokeThickness="1.6" StrokeLineJoin="Round"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Container" Property="Background" Value="#222736"/></Trigger>
+            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Container" Property="BorderBrush" Value="#38BDF8"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate></ToggleButton.Template>
+      </ToggleButton>
+      <ContentPresenter Margin="13,0,32,0" IsHitTestVisible="False" VerticalAlignment="Center" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" TextElement.Foreground="#F1F5F9"/>
+      <Popup Name="PART_Popup" Placement="Bottom" Focusable="False" AllowsTransparency="True" PopupAnimation="Fade" IsOpen="{TemplateBinding IsDropDownOpen}">
+        <Border MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,4" Padding="5" Background="#F6121622" BorderBrush="#3838BDF8" BorderThickness="1" CornerRadius="14">
+          <Border.Effect><DropShadowEffect ShadowDepth="6" BlurRadius="16" Opacity="0.52" Color="#000000"/></Border.Effect>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" CanContentScroll="True"><ItemsPresenter/></ScrollViewer>
+        </Border>
+      </Popup>
+    </Grid>
+    <ControlTemplate.Triggers>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Root" Property="Opacity" Value="0.40"/></Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="CheckBox">
+  <Setter Property="Foreground" Value="#DCE3EE"/>
+  <Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+    <DockPanel>
+      <Border Name="Pill" CornerRadius="11" Width="36" Height="20" Background="#2D3344" Padding="2.5" Margin="0,0,10,0">
+        <Ellipse Name="Thumb" Width="15" Height="15" Fill="#E2E8F0" HorizontalAlignment="Left"/>
+      </Border>
+      <ContentPresenter VerticalAlignment="Center"/>
+    </DockPanel>
+    <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="Pill" Property="Background" Value="#384056"/>
+      </Trigger>
+      <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="Pill" Property="Background" Value="#38BDF8"/>
+        <Setter TargetName="Thumb" Property="Fill" Value="#08131E"/>
+        <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style x:Key="Field" TargetType="TextBox">
+  <Setter Property="Foreground" Value="#F8FAFC"/>
+  <Setter Property="CaretBrush" Value="#38BDF8"/>
+  <Setter Property="Background" Value="#171A24"/>
+  <Setter Property="Padding" Value="12,8"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
+    <Border Name="Shell" CornerRadius="12" Background="{TemplateBinding Background}" BorderBrush="#24FFFFFF" BorderThickness="1">
+      <ScrollViewer Name="PART_ContentHost" Margin="4,1"/>
+    </Border>
+    <ControlTemplate.Triggers>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Shell" Property="BorderBrush" Value="#38BDF8"/></Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="PasswordBox">
+  <Setter Property="Foreground" Value="#F8FAFC"/>
+  <Setter Property="CaretBrush" Value="#38BDF8"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="PasswordBox">
+    <Border Name="Shell" CornerRadius="12" Background="#171A24" BorderBrush="#24FFFFFF" BorderThickness="1">
+      <ScrollViewer Name="PART_ContentHost" Margin="6,2"/>
+    </Border>
+    <ControlTemplate.Triggers>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Shell" Property="BorderBrush" Value="#38BDF8"/></Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style x:Key="Icon" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+  <Setter Property="Background" Value="Transparent"/>
+  <Setter Property="BorderBrush" Value="Transparent"/>
+  <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+  <Setter Property="Padding" Value="7"/>
+  <Setter Property="FontSize" Value="13.5"/>
+  <Setter Property="Foreground" Value="#A8B1C2"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border Name="Frame" CornerRadius="11" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="Background" Value="#18FFFFFF"/><Setter Property="Foreground" Value="White"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Frame" Property="Opacity" Value="0.65"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Frame" Property="Opacity" Value="0.35"/></Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style x:Key="Chip" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+  <Setter Property="Background" Value="#12FFFFFF"/>
+  <Setter Property="BorderBrush" Value="#20FFFFFF"/>
+  <Setter Property="Foreground" Value="#DCE4F0"/>
+  <Setter Property="FontWeight" Value="Medium"/>
+  <Setter Property="FontSize" Value="11.5"/>
+  <Setter Property="Padding" Value="11,5"/>
+</Style>
+<Style x:Key="Sub" TargetType="TextBlock">
+  <Setter Property="Foreground" Value="#94A3B8"/>
+  <Setter Property="FontSize" Value="11.5"/>
+  <Setter Property="TextWrapping" Value="Wrap"/>
+</Style>
+</Window.Resources>
+
+<Grid>
+  <!-- Top-anchored dynamic Skydive voice notch -->
+  <Border Name="Capsule" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,0,0,11" Width="380" Height="60" CornerRadius="0,0,26,26" BorderBrush="#4838BDF8" BorderThickness="1,0,1,1" ClipToBounds="True">
+    <Border.Background>
+      <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#F60D121D" Offset="0"/>
+        <GradientStop Color="#F6090C13" Offset="1"/>
+      </LinearGradientBrush>
+    </Border.Background>
+    <Border.Effect><DropShadowEffect ShadowDepth="4" Opacity="0.48" BlurRadius="16" Color="#000000"/></Border.Effect>
+    <DockPanel Margin="14,0">
+      <Button Name="MuteNow" DockPanel.Dock="Right" Style="{StaticResource Icon}" FontSize="13" Content="&#xE711;" ToolTip="Cancel voice and expand"/>
+      <Canvas Name="Meter" DockPanel.Dock="Right" Width="100" Height="44" VerticalAlignment="Center" Margin="4,0"/>
+      <Ellipse Name="CapDot" DockPanel.Dock="Left" Width="22" Height="22" VerticalAlignment="Center" Margin="0,0,10,0">
+        <Ellipse.Fill><RadialGradientBrush GradientOrigin="0.35,0.3" Center="0.45,0.45" RadiusX="0.65" RadiusY="0.65">
+          <GradientStop Color="#E0F2FE" Offset="0"/><GradientStop Color="#38BDF8" Offset="0.45"/><GradientStop Color="#4F46E5" Offset="1"/>
+        </RadialGradientBrush></Ellipse.Fill>
+        <Ellipse.Effect><DropShadowEffect Color="#38BDF8" BlurRadius="10" ShadowDepth="0" Opacity="0.7"/></Ellipse.Effect>
+      </Ellipse>
+      <StackPanel VerticalAlignment="Center" Margin="0,0,6,0">
+        <TextBlock Name="CapTitle" FontSize="14" FontWeight="SemiBold" Text="PagatiDive" TextTrimming="CharacterEllipsis"/>
+        <TextBlock Name="CapSub" FontSize="11" Foreground="#7DD3FC" Text="Ready" TextTrimming="CharacterEllipsis"/>
+      </StackPanel>
+    </DockPanel>
+  </Border>
+
+  <!-- Main Skydive floating glass panel -->
+  <Border Name="MainShell" Margin="14" CornerRadius="24" BorderThickness="1" BorderBrush="#32FFFFFF" Padding="15,11,15,13">
+    <Border.Background>
+      <LinearGradientBrush StartPoint="0,0" EndPoint="0.9,1">
+        <GradientStop Color="#F4121621" Offset="0"/>
+        <GradientStop Color="#F70B0E15" Offset="0.68"/>
+        <GradientStop Color="#F50E1320" Offset="1"/>
+      </LinearGradientBrush>
+    </Border.Background>
+    <Border.Effect><DropShadowEffect ShadowDepth="8" BlurRadius="24" Opacity="0.52" Color="#000000"/></Border.Effect>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel>
+        <!-- Header / drag strip -->
+        <DockPanel Name="Drag" Background="Transparent" Margin="2,0,0,10">
+          <Button Name="Quit" DockPanel.Dock="Right" Style="{StaticResource Icon}" Content="&#xE8BB;" ToolTip="Hide to tray (Ctrl+Q or Shift+Click to quit)"/>
+          <Button Name="Min" DockPanel.Dock="Right" Style="{StaticResource Icon}" Content="&#xE921;" ToolTip="Minimize"/>
+          <Button Name="Settings" DockPanel.Dock="Right" Style="{StaticResource Icon}" Content="&#xE713;" ToolTip="Settings and model providers"/>
+          <Button Name="NewTask" DockPanel.Dock="Right" Style="{StaticResource Icon}" Content="&#xE710;" ToolTip="New task and reset memory"/>
+          <Button Name="Wake" DockPanel.Dock="Right" FontSize="11.5" Content="Enable Hey Dive" Margin="3,0,8,0" Background="#1E2538" Foreground="#CBE7FF" Padding="10,4"/>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Grid Width="26" Height="26" Margin="0,0,9,0">
+              <Ellipse>
+                <Ellipse.Fill><RadialGradientBrush GradientOrigin="0.32,0.28" Center="0.46,0.46" RadiusX="0.62" RadiusY="0.62">
+                  <GradientStop Color="#F0F9FF" Offset="0"/>
+                  <GradientStop Color="#38BDF8" Offset="0.38"/>
+                  <GradientStop Color="#6366F1" Offset="0.78"/>
+                  <GradientStop Color="#1E1B4B" Offset="1"/>
+                </RadialGradientBrush></Ellipse.Fill>
+                <Ellipse.Effect><DropShadowEffect Color="#38BDF8" BlurRadius="10" ShadowDepth="0" Opacity="0.65"/></Ellipse.Effect>
+              </Ellipse>
+            </Grid>
+            <TextBlock Text="PagatiDive" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="15" Margin="0,0,11,0"/>
+            <Border Background="#16FFFFFF" CornerRadius="9" Padding="7,2.5" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal">
+                <Ellipse Name="Dot" Width="6.5" Height="6.5" Fill="#38BDF8" VerticalAlignment="Center"/>
+                <TextBlock Name="Status" Text="Ready" FontSize="11" Foreground="#CBD5E1" Margin="5,0,0,0" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </DockPanel>
+
+        <!-- Primary view -->
+        <StackPanel Name="Primary">
+          <Grid Name="Welcome" Height="54" Margin="4,0,4,9">
+            <Viewbox Width="154" Height="54" HorizontalAlignment="Right">
+              <Canvas Name="Wave" Width="315" Height="118">
+                <Ellipse Name="Pulse" Width="116" Height="54" Canvas.Top="34" Canvas.Left="102" Fill="#38BDF8">
+                  <Ellipse.Effect><BlurEffect Radius="44"/></Ellipse.Effect>
+                </Ellipse>
+              </Canvas>
+            </Viewbox>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,162,0">
+              <TextBlock Name="VoiceState" Visibility="Collapsed"/>
+              <TextBlock Name="HeroTitle" FontSize="19" FontWeight="SemiBold" Foreground="#F8FAFC" TextTrimming="CharacterEllipsis"/>
+              <TextBlock Name="HeroHelp" Style="{StaticResource Sub}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" MaxHeight="30"/>
+            </StackPanel>
+          </Grid>
+
+          <!-- Live task/result card -->
+          <Border Name="Report" CornerRadius="16" Padding="13,10" Visibility="Collapsed" Background="#131826" BorderBrush="#3238BDF8" BorderThickness="1" Margin="0,0,0,10">
+            <StackPanel>
+              <DockPanel Margin="1,0,0,5">
+                <Button Name="ClearResult" DockPanel.Dock="Right" Content="Clear" FontSize="11" Padding="9,3" Background="#1E2536" Foreground="#CBD5E1" Margin="5,0,0,0" ToolTip="Dismiss result card"/>
+                <Button Name="CopyResult" DockPanel.Dock="Right" Content="Copy" FontSize="11" Padding="9,3" Background="#192D3E" Foreground="#BAE6FD" ToolTip="Copy result text"/>
+                <TextBlock Name="Headline" Foreground="#7DD3FC" FontWeight="SemiBold" FontSize="12.5" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+              </DockPanel>
+              <TextBox Name="Result" Background="Transparent" Foreground="#E2E8F0" BorderThickness="0" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="170" FontSize="12.5"/>
+            </StackPanel>
+          </Border>
+
+          <!-- Skydive floating composer with razor-sharp focus glow -->
+          <Grid>
+            <Border CornerRadius="20" IsHitTestVisible="False" BorderThickness="1" Background="Transparent">
+              <Border.Style>
+                <Style TargetType="Border">
+                  <Setter Property="BorderBrush" Value="Transparent"/>
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsMouseOver, ElementName=Composer}" Value="True">
+                      <Setter Property="BorderBrush" Value="#3E93C5FD"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding IsKeyboardFocusWithin, ElementName=Composer}" Value="True">
+                      <Setter Property="BorderBrush" Value="#7838BDF8"/>
+                      <Setter Property="Effect">
+                        <Setter.Value><DropShadowEffect Color="#38BDF8" BlurRadius="16" ShadowDepth="0" Opacity="0.34"/></Setter.Value>
+                      </Setter>
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </Border.Style>
+            </Border>
+            <Border Name="Composer" BorderThickness="1" CornerRadius="20" Padding="13,10,10,9">
+              <Border.Style>
+                <Style TargetType="Border">
+                  <Setter Property="Background" Value="#171B26"/>
+                  <Setter Property="BorderBrush" Value="#2AFFFFFF"/>
+                  <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                      <Setter Property="Background" Value="#1A1F2C"/>
+                      <Setter Property="BorderBrush" Value="#4893C5FD"/>
+                    </Trigger>
+                    <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                      <Setter Property="Background" Value="#1B2130"/>
+                      <Setter Property="BorderBrush" Value="#8838BDF8"/>
+                    </Trigger>
+                  </Style.Triggers>
+                </Style>
+              </Border.Style>
+              <StackPanel>
+                <Grid Margin="1,0,3,9">
+                  <TextBox Name="TaskText" FontSize="15.5" Background="Transparent" Foreground="#F8FAFC" CaretBrush="#38BDF8" BorderThickness="0" AcceptsReturn="True" MinHeight="32" MaxHeight="108" MaxLength="3500" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Your task" ToolTip="Enter to run · Shift+Enter for new line"/>
+                  <TextBlock Name="Placeholder" FontSize="15.5" Margin="3,1" Foreground="#7E899E" IsHitTestVisible="False" Text="Ask anything or tell me what to do…"/>
+                </Grid>
+                <DockPanel>
+                  <Button Name="Go" DockPanel.Dock="Right" Background="#38BDF8" Foreground="#06121E" Content="Run  ↑" Padding="14,6.5" FontSize="13"/>
+                  <Button Name="Stream" DockPanel.Dock="Right" Padding="10,6.5" Background="#192D3E" Foreground="#7DD3FC" Margin="0,0,6,0" ToolTip="Start Live voice &amp; screen session">
+                    <StackPanel Orientation="Horizontal">
+                      <Path VerticalAlignment="Center" Data="M1,5 L1,9 M4,2 L4,12 M7,0 L7,14 M10,3 L10,11 M13,5 L13,9" Stroke="#38BDF8" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                      <TextBlock Text=" Live" FontSize="12.5"/>
+                    </StackPanel>
+                  </Button>
+                  <Button Name="Voice" DockPanel.Dock="Right" Margin="0,0,6,0" Background="#222738" Foreground="#E2E8F0" Padding="10,6.5" ToolTip="Start or stop voice input">
+                    <StackPanel Orientation="Horizontal">
+                      <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE720;" VerticalAlignment="Center"/>
+                      <TextBlock Name="MicText" Margin="5,0,0,0" FontSize="12.5" Text="Speak"/>
+                    </StackPanel>
+                  </Button>
+                  <Button Name="Choose" Background="#202534" Foreground="#E2E8F0" DockPanel.Dock="Left" Padding="10,5.5" MaxWidth="196" FontSize="12.5" ToolTip="Choose model or API"/>
+                  <TextBlock Name="Hint" FontSize="11.5" Foreground="#8893A8" VerticalAlignment="Center" Margin="8,0" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+              </StackPanel>
+            </Border>
+          </Grid>
+
+          <!-- Segmented mode strip -->
+          <DockPanel Margin="2,10,0,0">
+            <Button DockPanel.Dock="Right" Name="Erase" Padding="10,4.5" Content="Clear marks" FontSize="11.5" Background="#2A1B24" Foreground="#FDA4AF" Visibility="Collapsed" Margin="4,0,0,0" ToolTip="Clear all overlays and marker drawings"/>
+            <Button DockPanel.Dock="Right" Name="PenBtn" Padding="10,4.5" Content="Marker" FontSize="11.5" Background="#1E2230" Foreground="#EDF1F7" Margin="4,0,0,0" ToolTip="Draw on screen with a floating marker palette (5 colors, undo, AI visibility toggle)"/>
+            <Button DockPanel.Dock="Right" Name="Compact" ToolTip="Compact view" Content="&#xE70E;" Style="{StaticResource Icon}"/>
+            <Border Background="#11FFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" CornerRadius="14" Padding="3" HorizontalAlignment="Left">
+              <StackPanel Name="Modes" Orientation="Horizontal" VerticalAlignment="Center">
+                <RadioButton Name="Drive" Content="Drive" GroupName="mode" IsChecked="True" ToolTip="Control mouse and keyboard smoothly"/>
+                <RadioButton Name="Guide" Content="Guide" GroupName="mode" ToolTip="Explain or highlight on screen"/>
+                <RadioButton Name="Preview" Content="Preview" GroupName="mode" ToolTip="Plan without acting"/>
+                <RadioButton Name="Act" Content="Background" GroupName="mode" ToolTip="Optional Freefall single-app control"/>
+              </StackPanel>
+            </Border>
+          </DockPanel>
+
+          <StackPanel Name="Extras">
+            <WrapPanel Margin="2,9,0,0">
+              <Button Name="Eg1" Style="{StaticResource Chip}" Margin="0,0,6,4"/>
+              <Button Name="Eg2" Style="{StaticResource Chip}" Margin="0,0,6,4"/>
+              <Button Name="Eg3" Style="{StaticResource Chip}" Margin="0,0,0,4"/>
+            </WrapPanel>
+            <TextBlock Name="Privacy" Style="{StaticResource Sub}" Margin="4,4,0,0"/>
+          </StackPanel>
+        </StackPanel>
+
+        <!-- Settings view -->
+        <StackPanel Name="Options" Visibility="Collapsed" Margin="4,6,4,2">
+          <DockPanel>
+            <Button Name="Back" DockPanel.Dock="Right" Content="Back" Background="#1F2433" Padding="13,6" FontSize="12"/>
+            <TextBlock FontSize="19" FontWeight="SemiBold" Text="Settings" VerticalAlignment="Center"/>
+          </DockPanel>
+          <TextBlock Text="Model provider" Margin="0,12,0,5" FontSize="12" FontWeight="SemiBold" Foreground="#CBD5E1"/>
+          <DockPanel>
+            <Button Name="Config" Content="Model &amp; API" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+            <ComboBox Name="Engine"/>
+          </DockPanel>
+          <TextBlock Text="Screen access" Margin="0,12,0,5" FontSize="12" FontWeight="SemiBold" Foreground="#CBD5E1"/>
+          <DockPanel>
+            <Button Name="Refresh" Content="Refresh" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+            <ComboBox Name="Scope"/>
+          </DockPanel>
+          <UniformGrid Columns="2" Margin="0,11,0,0">
+            <StackPanel Margin="0,0,5,0">
+              <TextBlock Text="Action speed" Margin="0,0,0,4" FontSize="12" FontWeight="SemiBold" Foreground="#CBD5E1"/>
+              <ComboBox Name="Speed"/>
+            </StackPanel>
+            <StackPanel Margin="5,0,0,0">
+              <TextBlock Text="Show or hide" Margin="0,0,0,4" FontSize="12" FontWeight="SemiBold" Foreground="#CBD5E1"/>
+              <ComboBox Name="Shortcut"/>
+            </StackPanel>
+          </UniformGrid>
+          <TextBlock Name="KeyInfo" Style="{StaticResource Sub}" Margin="0,5,0,0"/>
+          <TextBlock Text="Custom instructions" Margin="0,11,0,5" FontSize="12" FontWeight="SemiBold" Foreground="#CBD5E1"/>
+          <TextBox Style="{StaticResource Field}" Name="Rules" MaxLength="850" TextWrapping="Wrap" Height="58" VerticalScrollBarVisibility="Auto" Padding="8,6" AcceptsReturn="True"/>
+          <Rectangle Height="1" Fill="#16FFFFFF" Margin="0,12,0,10"/>
+          <CheckBox Name="Remember" IsChecked="True" Margin="0,0,0,8" Foreground="#E2E8F0" Content="Include recent text for follow-ups with the same model"/>
+          <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+            <Button Name="LivePrefs" Background="#192D3E" Foreground="#7DD3FC" Content="Live voice and video settings" FontSize="12.5" Padding="12,6"/>
+            <Button Name="MemoryBtn" Background="#1E2434" Foreground="#E2E8F0" Content="Memory &amp; Context" FontSize="12.5" Padding="12,6" Margin="8,0,0,0" ToolTip="View, edit, or clear remembered facts, folders, and plan"/>
+          </StackPanel>
+          <WrapPanel Margin="0,8,0,0">
+            <Button Name="CalibrateMouseBtn" Background="#1E2434" Foreground="#CBE7FF" Content="Mouse Calibration" FontSize="11.5" Padding="11,5" Margin="0,0,6,0" ToolTip="Measure and calibrate pointer accuracy on every connected monitor"/>
+            <Button Name="CalibrateKbBtn" Background="#1E2434" Foreground="#CBE7FF" Content="Keyboard Calibration" FontSize="11.5" Padding="11,5" ToolTip="Test keyboard layout, Unicode, Enter/Shift+Enter, and shortcuts"/>
+          </WrapPanel>
+          <WrapPanel Margin="0,12,0,0">
+            <Button Name="VoiceOptions" FontSize="11.5" Content="Voice settings" Margin="0,0,6,5"/>
+            <Button Name="Check" FontSize="11.5" Content="Test capture" Margin="0,0,6,5"/>
+            <Button Name="Demo" FontSize="11.5" Content="Offline demo" Margin="0,0,6,5"/>
+            <Button Name="Info" FontSize="11.5" Content="Details" Margin="0,0,6,5"/>
+            <Button Name="Done" FontSize="11.5" Content="Done" Foreground="#06121E" Background="#38BDF8" Padding="14,6" Margin="0,0,0,5"/>
+          </WrapPanel>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Border>
+</Grid>
+</Window>
