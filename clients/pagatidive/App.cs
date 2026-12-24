@@ -7,6 +7,8 @@ using System.Collections.Generic;
 using System.Speech.Recognition;
 using System.Reflection;
 using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Markup;
@@ -250,12 +252,21 @@ partial class App {
     void Details(){
         var text=new TextBox{Text=Run.Geometry()+"\r\n"+(current==null?detail:current.Details)+"\r\n\r\nPowered by Freefall · MIT · 67d3757\r\n"+Read("LICENSE"),
             IsReadOnly=true,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Padding=new Thickness(15)};
+        AutomationProperties.SetName(text,"Connection and license details");
         var popup=new Window{Title="PagatiDive · Connection details",Width=650,Height=400,Owner=w,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=text};
         popup.ShowDialog();
     }
     static string Read(string name){using(var f=new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream(name)))return f.ReadToEnd();}
+    static ParserContext CreateXamlContext(){
+        var ctx=new ParserContext();
+        string asmName=Assembly.GetExecutingAssembly().FullName;
+        ctx.XamlTypeMapper=new XamlTypeMapper(new string[0]);
+        ctx.XamlTypeMapper.AddMappingProcessingInstruction("clr-namespace:PagatiDive;assembly=PagatiDive","PagatiDive",asmName);
+        ctx.XmlnsDictionary.Add("ui","clr-namespace:PagatiDive;assembly=PagatiDive");
+        return ctx;
+    }
     void Init(){
-        w=(Window)XamlReader.Parse(Read("Main.xaml"));
+        w=(Window)XamlReader.Parse(Read("Main.xaml"),CreateXamlContext());
         w.MaxHeight=SystemParameters.WorkArea.Height-8;
         w.Width=Math.Min(w.Width,SystemParameters.WorkArea.Width-8);
         engine.ItemsSource=models;
@@ -341,7 +352,18 @@ partial class App {
             var mapped=Run.Direct("Point to the center");Run.Rebase(mapped,new System.Drawing.Rectangle(200,100,400,300),1000,500);
             if(mapped.X!=400||mapped.Y!=500)throw new Exception("Window reference frame");
             if(ControlName("Find Settings")!="Settings"||ControlName("where is the save button?")!="save")throw new Exception("Control query");
-            Render("home.png");ShowPulse("Listening…","Say a command");Render("notch.png");EndPulse();Settings(true);Render("settings.png");Settings(false);
+            Render("home.png");
+            AccessibleControls.RunSelfTests();
+            AccessibleControls.VerifyAccessibility(w);
+            var compactBtn=Find<IconButton>("Compact");
+            if(compactBtn==null)throw new Exception("Compact IconButton missing");
+            bool prevCompact=compact;
+            compact=true;SyncCompactButton();
+            var compactPeer=UIElementAutomationPeer.CreatePeerForElement(compactBtn);
+            if(compactBtn.Glyph!="\uE70D"||compactPeer==null||compactPeer.GetName()!="Expand view")throw new Exception("Compact toggle accessibility check failed");
+            compact=prevCompact;SyncCompactButton();
+            ShowPulse("Listening…","Say a command");Render("notch.png");AccessibleControls.VerifyAccessibility(w);EndPulse();
+            Settings(true);Render("settings.png");AccessibleControls.VerifyAccessibility(w);Settings(false);
             File.WriteAllText("speech-check.txt",await VoiceAvailability());
             if(!SimpleVoiceTask("Open Notepad")||SimpleVoiceTask("Open Notepad and send")||SimpleVoiceTask("Click"))throw new Exception("Voice scope check");
             if(!Model.ValidUrl("http://localhost:1234/v1",true)||Model.ValidUrl("https://somewhere.test/v1",true)||Model.ValidUrl("http://other.test",false))throw new Exception("Model URL check");

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Media;
 using System.Windows.Input;
 using System.Windows.Interop;
@@ -126,6 +127,15 @@ partial class App {
         }
         return IntPtr.Zero;
     }
+    void SyncCompactButton(){
+        var btn=Find<IconButton>("Compact");
+        if(btn!=null){
+            btn.Glyph=compact?"\uE70D":"\uE70E";
+            string label=compact?"Expand view":"Compact view";
+            btn.AccessibleName=label;
+            btn.ToolTip=label;
+        }
+    }
     void Attach(){
         var area=ActiveWorkAreaDip(w);
         SetupPulse();
@@ -146,7 +156,7 @@ partial class App {
             compact=!compact;
             Find<FrameworkElement>("Extras").Visibility=compact?Visibility.Collapsed:Visibility.Visible;
             if(!capturing)Find<FrameworkElement>("Welcome").Visibility=!compact&&!Find<FrameworkElement>("Report").IsVisible?Visibility.Visible:Visibility.Collapsed;
-            B("Compact").Content=compact?"\uE70D":"\uE70E";
+            SyncCompactButton();
             Settings(false);
             SaveConfig();
         };
@@ -192,6 +202,7 @@ partial class App {
         if(live!=null)live.Text="Paused for redirect…";
         var row=new DockPanel();
         var field=new TextBox{Style=(Style)w.Resources["Field"],MinWidth=300,MaxLength=3500,FontSize=13.5,VerticalContentAlignment=VerticalAlignment.Center};
+        AutomationProperties.SetName(field,"Redirect task");
         var send=new Button{Content="Send  ↑",Margin=new Thickness(7,0,0,0),Padding=new Thickness(13,6,13,6),FontSize=12.5,Background=ColorOf("#38BDF8"),Foreground=ColorOf("#06121E"),IsDefault=true};
         var cancel=new Button{Content="Cancel",Margin=new Thickness(6,0,0,0),Padding=new Thickness(12,6,12,6),FontSize=12.5,IsCancel=true};
         DockPanel.SetDock(cancel,Dock.Right);row.Children.Add(cancel);

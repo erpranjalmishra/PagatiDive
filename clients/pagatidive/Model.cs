@@ -64,14 +64,18 @@ sealed class Model {
         Action<string,int> label=(t,size)=>panel.Children.Add(new TextBlock{FontSize=size,Text=t,Foreground=new SolidColorBrush(Color.FromRgb(226,232,240)),TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,8,0,6)});
         label(Name,22);
         label("Use the model ID exactly as listed by the provider. Choose a vision model for screen tasks. API usage may be billed separately.",12);
-        label("Model ID",13);
         var name=new TextBox{Style=(Style)owner.Resources["Field"],Text=ModelId,Padding=new Thickness(8),MaxLength=180};
-        panel.Children.Add(name);
+        panel.Children.Add(new LabeledField{LabelText="Model ID",Margin=new Thickness(0,8,0,0),TargetElement=name,Content=name});
         var host=new TextBox{Style=(Style)owner.Resources["Field"],Text=Url,Padding=new Thickness(8)};
-        if(Url!=""){label(Id=="openai-compatible"?"Base URL · HTTPS or localhost":"Local server URL",13);panel.Children.Add(host);}
-        label("API key"+(Optional?" (optional)":""),13);
+        if(Url!=""){
+            panel.Children.Add(new LabeledField{
+                LabelText=Id=="openai-compatible"?"Base URL · HTTPS or localhost":"Local server URL",
+                Margin=new Thickness(0,8,0,0),
+                TargetElement=host,
+                Content=host
+            });
+        }
         var secret=new PasswordBox{Padding=new Thickness(8),MaxLength=2048};
-        panel.Children.Add(secret);
         string envKey=EnvKey;
         string keyHint;
         if(SessionKey!=""){
@@ -83,7 +87,13 @@ sealed class Model {
             keyHint="";
         }
         keyHint+=(Id=="openai-compatible"?"Use only a server you trust.":"You can also set "+KeyName+" in Windows.");
-        label(keyHint,12);
+        panel.Children.Add(new LabeledField{
+            LabelText="API key"+(Optional?" (optional)":""),
+            HelpText=keyHint,
+            Margin=new Thickness(0,8,0,6),
+            TargetElement=secret,
+            Content=secret
+        });
         var save=new CheckBox{Content="Remember key securely on this PC (Windows DPAPI)",IsChecked=RememberKey,Margin=new Thickness(0,6,0,4)};
         panel.Children.Add(save);
         var clear=new CheckBox{Content="Forget saved key for this provider"+(envKey!=""?" (does not remove "+KeyName+")":""),Margin=new Thickness(0,5,0,6)};
