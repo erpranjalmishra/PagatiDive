@@ -737,6 +737,7 @@ internal sealed partial class Run {
                 Foreground=new SolidColorBrush(System.Windows.Media.Color.FromRgb(230,236,248)),
                 ResizeMode=ResizeMode.CanResize
             };
+            A11yBehavior.Attach(win);
             if(System.Windows.Application.Current!=null&&System.Windows.Application.Current.MainWindow!=null&&System.Windows.Application.Current.MainWindow!=win&&System.Windows.Application.Current.MainWindow.IsVisible){
                 win.Owner=System.Windows.Application.Current.MainWindow;
                 win.WindowStartupLocation=WindowStartupLocation.CenterOwner;
@@ -781,6 +782,7 @@ internal sealed partial class Run {
                 CaretBrush=new SolidColorBrush(System.Windows.Media.Color.FromRgb(56,189,248)),
                 Margin=new Thickness(0,0,0,10)
             };
+            System.Windows.Automation.AutomationProperties.SetName(testBox,"Keyboard calibration input");
             Grid.SetRow(testBox,2);
             root.Children.Add(testBox);
 
@@ -836,6 +838,7 @@ internal sealed partial class Run {
                 BorderBrush=new SolidColorBrush(System.Windows.Media.Color.FromRgb(39,48,66)),
                 Text=RunKeyboardSelfTest()
             };
+            System.Windows.Automation.AutomationProperties.SetName(logBox,"Keyboard calibration log");
             Grid.SetRow(logBox,4);
             root.Children.Add(logBox);
 

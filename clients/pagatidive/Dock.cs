@@ -192,6 +192,7 @@ partial class App {
         if(live!=null)live.Text="Paused for redirect…";
         var row=new DockPanel();
         var field=new TextBox{Style=(Style)w.Resources["Field"],MinWidth=300,MaxLength=3500,FontSize=13.5,VerticalContentAlignment=VerticalAlignment.Center};
+        System.Windows.Automation.AutomationProperties.SetName(field,"Redirect instruction");
         var send=new Button{Content="Send  ↑",Margin=new Thickness(7,0,0,0),Padding=new Thickness(13,6,13,6),FontSize=12.5,Background=ColorOf("#38BDF8"),Foreground=ColorOf("#06121E"),IsDefault=true};
         var cancel=new Button{Content="Cancel",Margin=new Thickness(6,0,0,0),Padding=new Thickness(12,6,12,6),FontSize=12.5,IsCancel=true};
         DockPanel.SetDock(cancel,Dock.Right);row.Children.Add(cancel);
@@ -207,6 +208,7 @@ partial class App {
             ResizeMode=ResizeMode.NoResize,SizeToContent=SizeToContent.WidthAndHeight,
             WindowStartupLocation=WindowStartupLocation.Manual,
             Content=dlgBorder};
+        A11yBehavior.Attach(dlg);
         dlg.SourceInitialized+=(s,e)=>SetWindowDisplayAffinity(new WindowInteropHelper(dlg).Handle,0x11);
         dlg.Loaded+=(s,e)=>{
             var wa=ActiveWorkAreaDip(badge??w);

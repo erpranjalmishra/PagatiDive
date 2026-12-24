@@ -59,6 +59,7 @@ sealed class Model {
         if(Direct){MessageBox.Show(owner,"Use short direct commands like “open Notepad”, “scroll down” and “type hello”. For screen understanding, select a vision model.","Local commands");return false;}
         var window=new Window{Owner=owner,Title="PagatiDive  /  Model settings",Width=510,SizeToContent=SizeToContent.Height,
             MaxHeight=SystemParameters.WorkArea.Height-20,WindowStartupLocation=WindowStartupLocation.CenterOwner,Resources=owner.Resources,Background=new SolidColorBrush(Color.FromRgb(14,18,27)),FontFamily=new FontFamily("Segoe UI"),FontSize=13.5};
+        A11yBehavior.Attach(window);
         var panel=new StackPanel{Margin=new Thickness(26)};
         window.Content=new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
         Action<string,int> label=(t,size)=>panel.Children.Add(new TextBlock{FontSize=size,Text=t,Foreground=new SolidColorBrush(Color.FromRgb(226,232,240)),TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,8,0,6)});

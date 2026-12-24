@@ -250,12 +250,15 @@ partial class App {
     void Details(){
         var text=new TextBox{Text=Run.Geometry()+"\r\n"+(current==null?detail:current.Details)+"\r\n\r\nPowered by Freefall · MIT · 67d3757\r\n"+Read("LICENSE"),
             IsReadOnly=true,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Padding=new Thickness(15)};
+        System.Windows.Automation.AutomationProperties.SetName(text,"Connection details");
         var popup=new Window{Title="PagatiDive · Connection details",Width=650,Height=400,Owner=w,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=text};
+        A11yBehavior.Attach(popup);
         popup.ShowDialog();
     }
     static string Read(string name){using(var f=new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream(name)))return f.ReadToEnd();}
     void Init(){
         w=(Window)XamlReader.Parse(Read("Main.xaml"));
+        A11yBehavior.Attach(w);
         w.MaxHeight=SystemParameters.WorkArea.Height-8;
         w.Width=Math.Min(w.Width,SystemParameters.WorkArea.Width-8);
         engine.ItemsSource=models;
@@ -341,6 +344,21 @@ partial class App {
             var mapped=Run.Direct("Point to the center");Run.Rebase(mapped,new System.Drawing.Rectangle(200,100,400,300),1000,500);
             if(mapped.X!=400||mapped.Y!=500)throw new Exception("Window reference frame");
             if(ControlName("Find Settings")!="Settings"||ControlName("where is the save button?")!="save")throw new Exception("Control query");
+            var unnamed=A11yBehavior.FindUnnamedFocusableControls(w);
+            if(unnamed.Count>0)throw new Exception("Unnamed focusable controls: "+String.Join(", ",unnamed.ToArray()));
+            var compactBtn=B("Compact");
+            string initialCompactName=System.Windows.Automation.AutomationProperties.GetName(compactBtn);
+            if(String.IsNullOrWhiteSpace(initialCompactName)||A11yBehavior.IsPuaGlyph(initialCompactName))throw new Exception("Compact button missing accessible name");
+            object prevCompactContent=compactBtn.Content;
+            compactBtn.Content="\uE70D";
+            if(System.Windows.Automation.AutomationProperties.GetName(compactBtn)!="Expand view")throw new Exception("Compact button dynamic accessible name failed");
+            compactBtn.Content=prevCompactContent;
+            var syntheticPanel=new StackPanel();
+            syntheticPanel.Children.Add(new TextBlock{Text="Choose target display and calibrate offsets across every monitor."});
+            var syntheticInput=new TextBox();
+            syntheticPanel.Children.Add(syntheticInput);
+            A11yBehavior.ApplyToTree(syntheticPanel,null);
+            if(System.Windows.Automation.AutomationProperties.GetLabeledBy(syntheticInput)!=null)throw new Exception("Multi-sentence description was misbound as LabeledBy");
             Render("home.png");ShowPulse("Listening…","Say a command");Render("notch.png");EndPulse();Settings(true);Render("settings.png");Settings(false);
             File.WriteAllText("speech-check.txt",await VoiceAvailability());
             if(!SimpleVoiceTask("Open Notepad")||SimpleVoiceTask("Open Notepad and send")||SimpleVoiceTask("Click"))throw new Exception("Voice scope check");
