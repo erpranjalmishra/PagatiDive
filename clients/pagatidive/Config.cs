@@ -266,6 +266,7 @@ partial class App {
             Foreground=System.Windows.Media.Brushes.White,FontFamily=w.FontFamily,FontSize=13,
             Background=ColorOf("#0E121B"),Content=card
         };
+        A11yBehavior.Attach(dlg);
         Action<string,string,int> heading=(t,c,sz)=>box.Children.Add(new System.Windows.Controls.TextBlock{
             Text=t,FontSize=sz,FontWeight=FontWeights.SemiBold,Foreground=ColorOf(c),Margin=new Thickness(0,sz>16?0:10,0,4),TextWrapping=TextWrapping.Wrap
         });
@@ -417,9 +418,11 @@ partial class App {
                 Resources=w.Resources,Foreground=System.Windows.Media.Brushes.White,FontFamily=w.FontFamily,FontSize=13,
                 Background=ColorOf("#0E121B"),Content=card
             };
+            A11yBehavior.Attach(dlg);
             box.Children.Add(new TextBlock{Text="Mouse & Screen Calibration",FontSize=19,FontWeight=FontWeights.SemiBold,Foreground=ColorOf("#F8FAFC")});
             box.Children.Add(new TextBlock{Text="Choose target display and calibrate crosshair offsets across every connected monitor.",FontSize=12,Foreground=ColorOf("#94A3B8"),TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,4,0,12)});
             var monPicker=new ComboBox{Margin=new Thickness(0,0,0,10)};
+            System.Windows.Automation.AutomationProperties.SetName(monPicker,"Target display");
             monPicker.Items.Add("Auto (active window display)");
             foreach(var m in monitors)monPicker.Items.Add(m.ToString());
             monPicker.SelectedIndex=Run.ActiveMonitorIndex>=0&&Run.ActiveMonitorIndex<monitors.Count?Run.ActiveMonitorIndex+1:0;
@@ -484,7 +487,9 @@ partial class App {
             MethodInfo selfTest=typeof(Run).GetMethod("RunKeyboardSelfTest",flags);
             string report=selfTest!=null?Convert.ToString(selfTest.Invoke(null,null)):"Keyboard calibration helper is unavailable in this build.";
             var txt=new TextBox{Text=report,IsReadOnly=true,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Padding=new Thickness(14),Style=(Style)w.Resources["Field"]};
+            System.Windows.Automation.AutomationProperties.SetName(txt,"Keyboard calibration report");
             var popup=new Window{Title="PagatiDive · Keyboard Calibration",Width=520,Height=360,Owner=w,WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=ColorOf("#0E121B"),Foreground=System.Windows.Media.Brushes.White,Content=txt,Resources=w.Resources};
+            A11yBehavior.Attach(popup);
             popup.ShowDialog();
         }catch(Exception ex){
             MessageBox.Show("Keyboard calibration could not start: "+ex.Message,"PagatiDive");

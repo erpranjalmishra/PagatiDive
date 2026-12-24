@@ -20,6 +20,7 @@ partial class App {
         var card=new Border{CornerRadius=new CornerRadius(22),BorderThickness=new Thickness(1),BorderBrush=ColorOf("#3838BDF8"),Background=ColorOf("#F40E121B"),Child=new ScrollViewer{Content=box,VerticalScrollBarVisibility=ScrollBarVisibility.Auto}};
         var panel=new Window{Title="PagatiDive Live",Width=468,MaxHeight=SystemParameters.WorkArea.Height-12,SizeToContent=SizeToContent.Height,
             WindowStartupLocation=WindowStartupLocation.CenterScreen,Topmost=true,Owner=w,Resources=w.Resources,Foreground=Brushes.White,FontSize=13.5,FontFamily=w.FontFamily,WindowStyle=WindowStyle.None,AllowsTransparency=true,ResizeMode=ResizeMode.NoResize,Background=Brushes.Transparent,Content=card};
+        A11yBehavior.Attach(panel);
         Action<string,int,string> add=(t,n,c)=>box.Children.Add(new TextBlock{Text=t,FontSize=n,FontWeight=n>16?FontWeights.SemiBold:FontWeights.Normal,Foreground=ColorOf(c),TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,10)});
         string headerModel=liveModel.StartsWith("models/",StringComparison.OrdinalIgnoreCase)?liveModel.Substring(7):liveModel;
         add("LIVE    /    "+headerModel.ToUpperInvariant(),12,"#38BDF8");
@@ -81,10 +82,12 @@ partial class App {
         if(editor!=null||!r.Sharing||r.paused)return;
         var p=new DockPanel();
         var field=new TextBox{Style=(Style)w.Resources["Field"],MinWidth=300,MaxLength=3500,FontSize=15};
+        System.Windows.Automation.AutomationProperties.SetName(field,"Live follow-up message");
         var send=new Button{Content="Send",Margin=new Thickness(6,0,0,0),IsDefault=true};
         var cancel=new Button{Content="Cancel",Margin=send.Margin,IsCancel=true};
         DockPanel.SetDock(cancel,Dock.Right);p.Children.Add(cancel);DockPanel.SetDock(send,Dock.Right);p.Children.Add(send);p.Children.Add(field);
         var dlg=new Window{Title="Live follow-up",Topmost=true,Resources=w.Resources,Owner=badge,WindowStyle=WindowStyle.None,AllowsTransparency=true,Background=Brushes.Transparent,ResizeMode=ResizeMode.NoResize,SizeToContent=SizeToContent.WidthAndHeight,WindowStartupLocation=WindowStartupLocation.CenterScreen,Content=new Border{Background=ColorOf("#171820"),Padding=new Thickness(14),CornerRadius=new CornerRadius(22),Child=p}};
+        A11yBehavior.Attach(dlg);
         dlg.SourceInitialized+=(s,e)=>SetWindowDisplayAffinity(new WindowInteropHelper(dlg).Handle,0x11);
         send.Click+=(s,e)=>dlg.DialogResult=true;dlg.Loaded+=(s,e)=>field.Focus();
         editor=dlg;r.Editing=true;r.DropCapture();

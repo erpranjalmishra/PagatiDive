@@ -248,7 +248,7 @@
                 <Button Name="CopyResult" DockPanel.Dock="Right" Content="Copy" FontSize="11" Padding="9,3" Background="#192D3E" Foreground="#BAE6FD" ToolTip="Copy result text"/>
                 <TextBlock Name="Headline" Foreground="#7DD3FC" FontWeight="SemiBold" FontSize="12.5" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
               </DockPanel>
-              <TextBox Name="Result" Background="Transparent" Foreground="#E2E8F0" BorderThickness="0" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="170" FontSize="12.5"/>
+              <TextBox Name="Result" Background="Transparent" Foreground="#E2E8F0" BorderThickness="0" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="170" FontSize="12.5" AutomationProperties.Name="Task result"/>
             </StackPanel>
           </Border>
 
