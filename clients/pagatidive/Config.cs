@@ -9,6 +9,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Web.Script.Serialization;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
@@ -112,7 +113,7 @@ partial class App {
                 compact=true;
                 Find<FrameworkElement>("Extras").Visibility=Visibility.Collapsed;
                 Find<FrameworkElement>("Welcome").Visibility=Visibility.Collapsed;
-                B("Compact").Content="\uE70D";
+                SyncCompactButton();
             }
             if(d.TryGetValue("mode",out v)&&v is string){
                 string m=(string)v;
@@ -271,17 +272,14 @@ partial class App {
         });
         heading("Memory & Context","#F8FAFC",19);
         heading("Facts saved here (such as folder paths, roll number, 10th/12th marks) are shared across Drive, Guide, and Live sessions.","#94A3B8",12);
-        heading("Active plan","#7DD3FC",13);
         var planBox=new System.Windows.Controls.TextBox{Style=(Style)w.Resources["Field"],Text=sessionMemory.ActivePlan??"",MaxLength=600,TextWrapping=TextWrapping.Wrap,MinHeight=38};
-        box.Children.Add(planBox);
-        heading("Known facts (one per line)","#7DD3FC",13);
+        box.Children.Add(new LabeledField{LabelText="Active plan",LabelForeground=ColorOf("#7DD3FC"),Margin=new Thickness(0,10,0,0),TargetElement=planBox,Content=planBox});
         var factsBox=new System.Windows.Controls.TextBox{Style=(Style)w.Resources["Field"],Text=String.Join("\r\n",sessionMemory.Facts.ToArray()),AcceptsReturn=true,TextWrapping=TextWrapping.Wrap,MinHeight=110,MaxHeight=180,VerticalScrollBarVisibility=System.Windows.Controls.ScrollBarVisibility.Auto};
-        box.Children.Add(factsBox);
-        heading("Visited folders & files seen","#7DD3FC",13);
+        box.Children.Add(new LabeledField{LabelText="Known facts (one per line)",LabelForeground=ColorOf("#7DD3FC"),Margin=new Thickness(0,10,0,0),TargetElement=factsBox,Content=factsBox});
         string seen=(sessionMemory.VisitedFolders.Count==0?"(none yet)":String.Join("\r\n",sessionMemory.VisitedFolders.ToArray()))+
             (sessionMemory.ObservedFiles.Count==0?"":"\r\n\r\nFiles:\r\n"+String.Join("\r\n",sessionMemory.ObservedFiles.Take(40).ToArray()));
         var seenBox=new System.Windows.Controls.TextBox{Style=(Style)w.Resources["Field"],IsReadOnly=true,Text=seen,TextWrapping=TextWrapping.Wrap,MaxHeight=120,VerticalScrollBarVisibility=System.Windows.Controls.ScrollBarVisibility.Auto};
-        box.Children.Add(seenBox);
+        box.Children.Add(new LabeledField{LabelText="Visited folders & files seen",LabelForeground=ColorOf("#7DD3FC"),Margin=new Thickness(0,10,0,0),TargetElement=seenBox,Content=seenBox});
         var row=new System.Windows.Controls.StackPanel{Orientation=System.Windows.Controls.Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right,Margin=new Thickness(0,14,0,0)};
         var clearAll=new System.Windows.Controls.Button{Content="Clear all",Background=ColorOf("#2A1B24"),Foreground=ColorOf("#FDA4AF"),Padding=new Thickness(13,7,13,7)};
         var cancel=new System.Windows.Controls.Button{Content="Cancel",IsCancel=true,Margin=new Thickness(8,0,0,0),Padding=new Thickness(13,7,13,7)};
@@ -419,11 +417,11 @@ partial class App {
             };
             box.Children.Add(new TextBlock{Text="Mouse & Screen Calibration",FontSize=19,FontWeight=FontWeights.SemiBold,Foreground=ColorOf("#F8FAFC")});
             box.Children.Add(new TextBlock{Text="Choose target display and calibrate crosshair offsets across every connected monitor.",FontSize=12,Foreground=ColorOf("#94A3B8"),TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,4,0,12)});
-            var monPicker=new ComboBox{Margin=new Thickness(0,0,0,10)};
+            var monPicker=new ComboBox();
             monPicker.Items.Add("Auto (active window display)");
             foreach(var m in monitors)monPicker.Items.Add(m.ToString());
             monPicker.SelectedIndex=Run.ActiveMonitorIndex>=0&&Run.ActiveMonitorIndex<monitors.Count?Run.ActiveMonitorIndex+1:0;
-            box.Children.Add(monPicker);
+            box.Children.Add(new LabeledField{LabelText="Target display",Margin=new Thickness(0,0,0,10),TargetElement=monPicker,Content=monPicker});
             var summary=new TextBlock{FontSize=12,Foreground=ColorOf("#CBD5E1"),TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,12)};
             Action refreshSummary=()=>{
                 var lines=new List<string>();
@@ -484,6 +482,7 @@ partial class App {
             MethodInfo selfTest=typeof(Run).GetMethod("RunKeyboardSelfTest",flags);
             string report=selfTest!=null?Convert.ToString(selfTest.Invoke(null,null)):"Keyboard calibration helper is unavailable in this build.";
             var txt=new TextBox{Text=report,IsReadOnly=true,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Padding=new Thickness(14),Style=(Style)w.Resources["Field"]};
+            AutomationProperties.SetName(txt,"Keyboard calibration report");
             var popup=new Window{Title="PagatiDive · Keyboard Calibration",Width=520,Height=360,Owner=w,WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=ColorOf("#0E121B"),Foreground=System.Windows.Media.Brushes.White,Content=txt,Resources=w.Resources};
             popup.ShowDialog();
         }catch(Exception ex){

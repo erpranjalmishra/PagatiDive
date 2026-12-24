@@ -11,6 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
@@ -781,6 +782,7 @@ internal sealed partial class Run {
                 CaretBrush=new SolidColorBrush(System.Windows.Media.Color.FromRgb(56,189,248)),
                 Margin=new Thickness(0,0,0,10)
             };
+            AutomationProperties.SetName(testBox,"Keyboard calibration test input");
             Grid.SetRow(testBox,2);
             root.Children.Add(testBox);
 
@@ -836,6 +838,7 @@ internal sealed partial class Run {
                 BorderBrush=new SolidColorBrush(System.Windows.Media.Color.FromRgb(39,48,66)),
                 Text=RunKeyboardSelfTest()
             };
+            AutomationProperties.SetName(logBox,"Keyboard calibration log");
             Grid.SetRow(logBox,4);
             root.Children.Add(logBox);
 
