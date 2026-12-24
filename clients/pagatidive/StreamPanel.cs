@@ -26,12 +26,10 @@ partial class App {
         add(start?"Share a live view?":"Live voice and video",23,"#FFFFFF");
         add(start?"Google will receive a continuing stream of images from "+(target==null?"your entire primary display":target.ToString()+" only")+", your typed request and custom instructions. Close sensitive content first.":"Live uses Google's streaming API independently of the regular model picker. Use a Gemini API key with Live access.",14,"#CDD0DC");
         if(start&&prompt.Text.Trim().Length>0)add("Starting request   ·   "+prompt.Text.Trim(),14,"#E5EDFF");
-        add(google.Key==""?"Gemini API key":"Gemini key loaded  ·  Leave blank to keep",13,"#E2E4ED");
         var key=new PasswordBox{Padding=new Thickness(8),MaxLength=2048,Margin=new Thickness(0,0,0,10)};
-        box.Children.Add(key);
-        add("Live Model ID",13,"#E2E4ED");
+        UiA11y.AddLabeledField(box,w.Resources,google.Key==""?"_Gemini API key":"_Gemini key loaded  ·  Leave blank to keep",key,google.Key==""?"Enter a Gemini API key with Live access.":"Leave blank to keep the loaded Gemini API key.",ColorOf("#E2E4ED"),13,new Thickness(0,0,0,10));
         var modelBox=new TextBox{Style=(Style)w.Resources["Field"],Text=liveModel,MaxLength=128,Padding=new Thickness(8),Margin=new Thickness(0,0,0,10),ToolTip="Gemini Live model ID (default: models/gemini-live-1)"};
-        box.Children.Add(modelBox);
+        UiA11y.AddLabeledField(box,w.Resources,"_Live Model ID",modelBox,"Gemini Live model ID (default: models/gemini-live-1)",ColorOf("#E2E4ED"),13,new Thickness(0,0,0,10));
         Func<string,bool,CheckBox> toggle=(t,on)=>{
             var b=new CheckBox{Content=t,IsChecked=on,Margin=new Thickness(0,6,0,7)};
             box.Children.Add(b);return b;
@@ -81,6 +79,7 @@ partial class App {
         if(editor!=null||!r.Sharing||r.paused)return;
         var p=new DockPanel();
         var field=new TextBox{Style=(Style)w.Resources["Field"],MinWidth=300,MaxLength=3500,FontSize=15};
+        UiA11y.NameControl(field,"Live follow-up message","Type a message to send to the active Live session and press Enter.");
         var send=new Button{Content="Send",Margin=new Thickness(6,0,0,0),IsDefault=true};
         var cancel=new Button{Content="Cancel",Margin=send.Margin,IsCancel=true};
         DockPanel.SetDock(cancel,Dock.Right);p.Children.Add(cancel);DockPanel.SetDock(send,Dock.Right);p.Children.Add(send);p.Children.Add(field);

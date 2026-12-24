@@ -64,14 +64,12 @@ sealed class Model {
         Action<string,int> label=(t,size)=>panel.Children.Add(new TextBlock{FontSize=size,Text=t,Foreground=new SolidColorBrush(Color.FromRgb(226,232,240)),TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,8,0,6)});
         label(Name,22);
         label("Use the model ID exactly as listed by the provider. Choose a vision model for screen tasks. API usage may be billed separately.",12);
-        label("Model ID",13);
+        var fieldBrush=new SolidColorBrush(Color.FromRgb(226,232,240));
+        var fieldMargin=new Thickness(0,8,0,6);
         var name=new TextBox{Style=(Style)owner.Resources["Field"],Text=ModelId,Padding=new Thickness(8),MaxLength=180};
-        panel.Children.Add(name);
+        UiA11y.AddLabeledField(panel,owner.Resources,"_Model ID",name,"Use the model ID exactly as listed by the provider.",fieldBrush,13,fieldMargin);
         var host=new TextBox{Style=(Style)owner.Resources["Field"],Text=Url,Padding=new Thickness(8)};
-        if(Url!=""){label(Id=="openai-compatible"?"Base URL · HTTPS or localhost":"Local server URL",13);panel.Children.Add(host);}
-        label("API key"+(Optional?" (optional)":""),13);
-        var secret=new PasswordBox{Padding=new Thickness(8),MaxLength=2048};
-        panel.Children.Add(secret);
+        if(Url!="")UiA11y.AddLabeledField(panel,owner.Resources,Id=="openai-compatible"?"_Base URL · HTTPS or localhost":"_Local server URL",host,Id=="openai-compatible"?"HTTPS or loopback base URL without credentials or query parameters.":"Loopback server URL.",fieldBrush,13,fieldMargin);
         string envKey=EnvKey;
         string keyHint;
         if(SessionKey!=""){
@@ -83,6 +81,8 @@ sealed class Model {
             keyHint="";
         }
         keyHint+=(Id=="openai-compatible"?"Use only a server you trust.":"You can also set "+KeyName+" in Windows.");
+        var secret=new PasswordBox{Padding=new Thickness(8),MaxLength=2048};
+        UiA11y.AddLabeledField(panel,owner.Resources,"_API key"+(Optional?" (optional)":""),secret,keyHint,fieldBrush,13,fieldMargin);
         label(keyHint,12);
         var save=new CheckBox{Content="Remember key securely on this PC (Windows DPAPI)",IsChecked=RememberKey,Margin=new Thickness(0,6,0,4)};
         panel.Children.Add(save);

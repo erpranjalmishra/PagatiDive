@@ -781,6 +781,7 @@ internal sealed partial class Run {
                 CaretBrush=new SolidColorBrush(System.Windows.Media.Color.FromRgb(56,189,248)),
                 Margin=new Thickness(0,0,0,10)
             };
+            UiA11y.NameControl(testBox,"Keyboard calibration test input","Type or run live input tests to verify keyboard layout, Unicode, and shortcuts.");
             Grid.SetRow(testBox,2);
             root.Children.Add(testBox);
 
@@ -836,6 +837,7 @@ internal sealed partial class Run {
                 BorderBrush=new SolidColorBrush(System.Windows.Media.Color.FromRgb(39,48,66)),
                 Text=RunKeyboardSelfTest()
             };
+            UiA11y.NameControl(logBox,"Keyboard calibration log","Read-only keyboard calibration and self-test output.");
             Grid.SetRow(logBox,4);
             root.Children.Add(logBox);
 

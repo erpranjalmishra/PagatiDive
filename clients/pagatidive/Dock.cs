@@ -126,6 +126,22 @@ partial class App {
         }
         return IntPtr.Zero;
     }
+    void UpdateCompactButton(){
+        var btn=B("Compact");
+        if(btn==null)return;
+        string label=compact?"Expanded view":"Compact view";
+        btn.Content=compact?"\uE70D":"\uE70E";
+        btn.ToolTip=label;
+        UiA11y.NameControl(btn,label);
+    }
+    void ToggleCompact(){
+        compact=!compact;
+        Find<FrameworkElement>("Extras").Visibility=compact?Visibility.Collapsed:Visibility.Visible;
+        if(!capturing)Find<FrameworkElement>("Welcome").Visibility=!compact&&!Find<FrameworkElement>("Report").IsVisible?Visibility.Visible:Visibility.Collapsed;
+        UpdateCompactButton();
+        Settings(false);
+        SaveConfig();
+    }
     void Attach(){
         var area=ActiveWorkAreaDip(w);
         SetupPulse();
@@ -142,14 +158,7 @@ partial class App {
         B("Back").Click+=(s,e)=>Settings(false);
         B("Done").Click+=(s,e)=>Settings(false);
         B("Erase").Click+=(s,e)=>ClearArt();
-        B("Compact").Click+=(s,e)=>{
-            compact=!compact;
-            Find<FrameworkElement>("Extras").Visibility=compact?Visibility.Collapsed:Visibility.Visible;
-            if(!capturing)Find<FrameworkElement>("Welcome").Visibility=!compact&&!Find<FrameworkElement>("Report").IsVisible?Visibility.Visible:Visibility.Collapsed;
-            B("Compact").Content=compact?"\uE70D":"\uE70E";
-            Settings(false);
-            SaveConfig();
-        };
+        B("Compact").Click+=(s,e)=>ToggleCompact();
         var speed=Find<ComboBox>("Speed");speed.ItemsSource=new[]{"Deliberate","Balanced","Fast"};speed.SelectedIndex=2;
         speed.SelectionChanged+=(s,e)=>SaveConfig();
         var keys=Find<ComboBox>("Shortcut");keys.ItemsSource=new[]{"Ctrl + Shift + Space","Ctrl + Alt + Space","Ctrl + Alt + D","Disabled"};keys.SelectedIndex=0;
@@ -192,6 +201,7 @@ partial class App {
         if(live!=null)live.Text="Paused for redirect…";
         var row=new DockPanel();
         var field=new TextBox{Style=(Style)w.Resources["Field"],MinWidth=300,MaxLength=3500,FontSize=13.5,VerticalContentAlignment=VerticalAlignment.Center};
+        UiA11y.NameControl(field,"Redirect instructions","Enter updated instructions to redirect the active task and press Enter.");
         var send=new Button{Content="Send  ↑",Margin=new Thickness(7,0,0,0),Padding=new Thickness(13,6,13,6),FontSize=12.5,Background=ColorOf("#38BDF8"),Foreground=ColorOf("#06121E"),IsDefault=true};
         var cancel=new Button{Content="Cancel",Margin=new Thickness(6,0,0,0),Padding=new Thickness(12,6,12,6),FontSize=12.5,IsCancel=true};
         DockPanel.SetDock(cancel,Dock.Right);row.Children.Add(cancel);

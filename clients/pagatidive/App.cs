@@ -250,6 +250,7 @@ partial class App {
     void Details(){
         var text=new TextBox{Text=Run.Geometry()+"\r\n"+(current==null?detail:current.Details)+"\r\n\r\nPowered by Freefall · MIT · 67d3757\r\n"+Read("LICENSE"),
             IsReadOnly=true,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Padding=new Thickness(15)};
+        UiA11y.NameControl(text,"Connection details and license","Read-only display geometry, session details, and license text.");
         var popup=new Window{Title="PagatiDive · Connection details",Width=650,Height=400,Owner=w,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=text};
         popup.ShowDialog();
     }
@@ -341,7 +342,19 @@ partial class App {
             var mapped=Run.Direct("Point to the center");Run.Rebase(mapped,new System.Drawing.Rectangle(200,100,400,300),1000,500);
             if(mapped.X!=400||mapped.Y!=500)throw new Exception("Window reference frame");
             if(ControlName("Find Settings")!="Settings"||ControlName("where is the save button?")!="save")throw new Exception("Control query");
-            Render("home.png");ShowPulse("Listening…","Say a command");Render("notch.png");EndPulse();Settings(true);Render("settings.png");Settings(false);
+            UiA11y.VerifyBuilderSelfTest(w.Resources);
+            Render("home.png");
+            await Task.Run(()=>UiA11y.VerifyWindowAutomation(handle,"home",null));
+            if(System.Windows.Automation.AutomationProperties.GetName(B("Compact"))!="Compact view")throw new Exception("Initial compact accessible name");
+            ToggleCompact();
+            if(System.Windows.Automation.AutomationProperties.GetName(B("Compact"))!="Expanded view"||Convert.ToString(B("Compact").ToolTip)!="Expanded view")throw new Exception("Expanded compact accessible name");
+            ToggleCompact();
+            if(System.Windows.Automation.AutomationProperties.GetName(B("Compact"))!="Compact view"||Convert.ToString(B("Compact").ToolTip)!="Compact view")throw new Exception("Restored compact accessible name");
+            ShowPulse("Listening…","Say a command");Render("notch.png");
+            await Task.Run(()=>UiA11y.VerifyWindowAutomation(handle,"notch",null));
+            EndPulse();Settings(true);Render("settings.png");
+            await Task.Run(()=>UiA11y.VerifyWindowAutomation(handle,"settings",new[]{"Engine","Scope","Speed","Shortcut","Rules"}));
+            Settings(false);
             File.WriteAllText("speech-check.txt",await VoiceAvailability());
             if(!SimpleVoiceTask("Open Notepad")||SimpleVoiceTask("Open Notepad and send")||SimpleVoiceTask("Click"))throw new Exception("Voice scope check");
             if(!Model.ValidUrl("http://localhost:1234/v1",true)||Model.ValidUrl("https://somewhere.test/v1",true)||Model.ValidUrl("http://other.test",false))throw new Exception("Model URL check");
